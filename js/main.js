@@ -234,7 +234,7 @@ $('.js-cargar-mapa').on('click', function() {
 	var $contenedor = $(this).closest('.map-facade');
 	$('<iframe>', {
 		src: $(this).data('src'),
-		title: 'Ubicación del Centro Psicológico Magusa Arcoiris en Google Maps',
+		title: 'Ubicación del Centro Psicológico Magusa Arcoiris de Esperanza en Google Maps',
 		allowfullscreen: '',
 		referrerpolicy: 'no-referrer-when-downgrade'
 	}).appendTo($contenedor.empty()).trigger('focus');
@@ -304,6 +304,9 @@ $('#SERVICIOS').on('change', function() {
 	reiniciarSubservicios(subserviciosPorServicio[this.value]);
 });
 
+// Anti-spam: hora en que se cargó el formulario (los bots lo envían en menos de 3 segundos)
+$('.js-form-ts').val(Math.floor(Date.now() / 1000));
+
 $('#contactForm').on('submit', function(e) {
 	e.preventDefault();
 
@@ -331,8 +334,9 @@ $('#contactForm').on('submit', function(e) {
 				esMensajePropio ? respuesta : 'No se pudo enviar el mensaje. Intenta nuevamente o contáctanos por WhatsApp.'
 			);
 		}
-	}).fail(function() {
-		$feedback.removeClass('text-success').addClass('text-danger').text('No se pudo enviar el mensaje. Intenta nuevamente o contáctanos por WhatsApp.');
+	}).fail(function(xhr) {
+		var texto = xhr.status === 429 ? xhr.responseText : 'No se pudo enviar el mensaje. Intenta nuevamente o contáctanos por WhatsApp.';
+		$feedback.removeClass('text-success').addClass('text-danger').text(texto);
 	}).always(function() {
 		$submit.prop('disabled', false);
 	});

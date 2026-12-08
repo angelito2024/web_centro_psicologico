@@ -28,8 +28,8 @@ $pageTitle = $post ? $post['title'] . ' | CP MAGUSA Blog' : 'Publicación no enc
     <link rel="preload" as="image" href="images/bg_5.webp" media="(min-width: 768px)" fetchpriority="high">
     <link rel="preload" href="fonts/lato/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="css/style.min.css">
-    <link rel="stylesheet" href="css/enhancements.css">
+    <link rel="stylesheet" href="css/style.min.css?v=20261201">
+    <link rel="stylesheet" href="css/enhancements.css?v=20261201">
     <noscript><style>.ftco-animate{opacity:1;visibility:visible}</style></noscript>
     <style>
       .blog-video-wrap { position: relative; width: 100%; padding-top: 56.25%; margin: 1.5rem 0; background:#000; }
@@ -69,7 +69,7 @@ $pageTitle = $post ? $post['title'] . ' | CP MAGUSA Blog' : 'Publicación no enc
 	    <div class="container">
 	      <a class="navbar-brand" href="index.html">
 			  <div class="cont-logo">
-				  <img src="images/magusa3-nav.webp" alt="Centro Psicológico Magusa Arcoiris" width="223" height="60">
+				  <img src="images/magusa3-nav.webp" alt="Centro Psicológico Magusa Arcoiris de Esperanza" width="223" height="60">
 			  </div>
 		  </a>
 	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Abrir menú">
@@ -150,7 +150,7 @@ $pageTitle = $post ? $post['title'] . ' | CP MAGUSA Blog' : 'Publicación no enc
         <div class="row mb-5">
           <div class="col-sm-12 col-md">
             <div class="ftco-footer-widget mb-4">
-              <h2 class="ftco-heading-2 logo"><a href="index.html">Centro Psicológico Magusa Arcoiris</a></h2>
+              <h2 class="ftco-heading-2 logo"><a href="index.html">Centro Psicológico Magusa Arcoiris de Esperanza</a></h2>
               <p>Comprometidos 100 % con tu bienestar.</p>
               <ul class="ftco-footer-social list-unstyled mt-2">
                 <li class="ftco-animate"><a href="https://www.facebook.com/profile.php?id=61574303079409" class="social-fb" target="_blank" rel="noopener" aria-label="Facebook"><span class="fa fa-facebook" aria-hidden="true"></span></a></li>
@@ -167,6 +167,7 @@ $pageTitle = $post ? $post['title'] . ' | CP MAGUSA Blog' : 'Publicación no enc
                 <li><a href="index.html"><span class="fa fa-chevron-right mr-2" aria-hidden="true"></span>Inicio</a></li>
                 <li><a href="about.html"><span class="fa fa-chevron-right mr-2" aria-hidden="true"></span>Nosotros</a></li>
                 <li><a href="services.html"><span class="fa fa-chevron-right mr-2" aria-hidden="true"></span>Servicios</a></li>
+                <li><a href="test-orientacion-infantil.php"><span class="fa fa-chevron-right mr-2" aria-hidden="true"></span>Test para padres</a></li>
               </ul>
             </div>
           </div>
@@ -177,6 +178,7 @@ $pageTitle = $post ? $post['title'] . ' | CP MAGUSA Blog' : 'Publicación no enc
                 <li><a href="blog.php"><span class="fa fa-chevron-right mr-2" aria-hidden="true"></span>Blog</a></li>
                 <li><a href="contact.html"><span class="fa fa-chevron-right mr-2" aria-hidden="true"></span>Contacto</a></li>
                 <li><a href="privacidad.html"><span class="fa fa-chevron-right mr-2" aria-hidden="true"></span>Política de privacidad</a></li>
+                <li><a href="libro-reclamaciones.php"><span class="fa fa-chevron-right mr-2" aria-hidden="true"></span>Libro de Reclamaciones</a></li>
               </ul>
             </div>
           </div>
@@ -185,20 +187,25 @@ $pageTitle = $post ? $post['title'] . ' | CP MAGUSA Blog' : 'Publicación no enc
               <h2 class="ftco-heading-2">¿Tienes alguna pregunta?</h2>
               <div class="block-23 mb-3">
                 <ul>
-                  <li><a href="https://www.google.com/maps/search/?api=1&amp;query=-11.982948,-77.016822" target="_blank" rel="noopener"><span class="icon fa fa-map-marker" aria-hidden="true"></span><span class="text">Mz. H Lt. 38, Asoc. Santa Elizabeth II Etapa, San Juan de Lurigancho, Lima</span></a></li>
+                  <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Jr.+Nevado+Huandoy+259,+Las+Flores,+San+Juan+de+Lurigancho,+Lima,+Peru" target="_blank" rel="noopener"><span class="icon fa fa-map-marker" aria-hidden="true"></span><span class="text">Jr. Nevado Huandoy 259, Las Flores, San Juan de Lurigancho, Lima</span></a></li>
                   <li><a href="tel:+51946484908"><span class="icon fa fa-phone" aria-hidden="true"></span><span class="text">946 484 908</span></a></li>
-                  <li><a href="mailto:informes@centropsicologicomagusa.com"><span class="icon fa fa-paper-plane pr-4" aria-hidden="true"></span><span class="text">informes@centropsicologicomagusa.com</span></a></li>
+                  <li><a href="mailto:centropsicologicomaguesperanza@gmail.com"><span class="icon fa fa-paper-plane pr-4" aria-hidden="true"></span><span class="text">centropsicologicomaguesperanza@gmail.com</span></a></li>
                 </ul>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <div class="crisis-note" role="note">
+        <div class="container">
+          <p><span class="fa fa-life-ring mr-2" aria-hidden="true"></span><strong>¿Es una emergencia?</strong> No atendemos crisis. Si tú o alguien cercano está en riesgo, llama a la <a href="tel:113">Línea 113, opción 5</a> (MINSA, gratuita, 24 horas) o al <a href="tel:106">SAMU 106</a>.</p>
+        </div>
+      </div>
       <div class="container-fluid px-0 py-5 bg-black">
         <div class="container">
           <div class="row">
             <div class="col-md-12">
-              <p class="mb-0 copyright">Copyright &copy; <span class="js-year">2026</span> Todos los derechos reservados | Centro Psicológico Magusa Arcoiris · Plantilla por <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a></p>
+              <p class="mb-0 copyright">Copyright &copy; <span class="js-year">2026</span> Todos los derechos reservados | Centro Psicológico Magusa Arcoiris de Esperanza S.A.C. · RUC 20615757030 · Plantilla por <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a></p>
             </div>
           </div>
         </div>
@@ -210,7 +217,8 @@ $pageTitle = $post ? $post['title'] . ' | CP MAGUSA Blog' : 'Publicación no enc
   <script src="js/jquery-3.7.1.min.js"></script>
   <script src="js/bootstrap.min.js"></script>
   <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261201"></script>
+  <script src="js/analytics.js?v=20261201" defer></script>
 
   </body>
 </html>

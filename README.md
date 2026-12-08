@@ -1,4 +1,4 @@
-# Centro Psicológico Magusa Arcoiris — sitio web
+# Centro Psicológico Magusa Arcoiris de Esperanza — sitio web
 
 Sitio institucional en HTML/CSS/JS con backend PHP para el formulario de contacto y un blog administrable.
 
@@ -30,7 +30,7 @@ Genera el hash de tu contraseña de administrador:
 php -r "echo password_hash('TU_CONTRASEÑA', PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
-y pégalo en `admin/admin-config.php`. La contraseña inicial configurada en este proyecto es `Magusa2026*` — cámbiala cuanto antes.
+y pégalo en `admin/admin-config.php`. Nunca escribas la contraseña en este README ni en ningún archivo que se suba a git.
 
 ### 3. Permisos de carpetas (en el servidor de producción)
 
@@ -92,3 +92,26 @@ Si una clase de Bootstrap o del template "desaparece" en una página nueva, vuel
 ## Servidor
 
 `.htaccess` activa compresión gzip, caché del navegador y bloquea el acceso web a archivos internos (`package.json`, `scripts/`, `node_modules/`, `mail-config.php`...). Requiere `mod_deflate`, `mod_expires` y `mod_headers` activos en Apache (en Laragon, `mod_deflate` y `mod_expires` vienen comentados en `httpd.conf`).
+
+## Dónde se edita cada cosa (agregado en noviembre de 2026)
+
+| Qué | Dónde |
+|---|---|
+| Texto de las páginas de cada servicio (`/servicios/<slug>`) | `inc/servicios-data.php` |
+| Encabezado y pie de las páginas PHP nuevas (servicios, libro, test) | `inc/layout.php` — si cambias el menú o el pie en los `.html`, cámbialo también aquí |
+| Hojas del Libro de Reclamaciones recibidas | `blog-data/reclamos/` (una por archivo `.json`, no se suben a git; consérvalas al menos 2 años) |
+| Google Analytics 4 | pega tu ID `G-XXXXXXX` en `js/analytics.js` (`GA_ID`); hasta entonces no se carga nada |
+| Límite de intentos (panel y formularios) | `inc/rate-limit.php`; si te bloqueas en el panel, borra `blog-data/ratelimit/login-*.json` |
+| Test para padres | `test-orientacion-infantil.php` |
+
+## Asistente de redacción con IA (panel del blog)
+
+En "Nueva publicación" / "Editar publicación" hay dos botones:
+- **Corregir ortografía y redacción**: corrige sin cambiar el estilo y lista cada cambio con su motivo.
+- **Sugerir presentación de impacto**: usando el texto, las imágenes elegidas y el video (de YouTube lee título y miniatura), propone 3 títulos, gancho, texto mejorado, ideas para las imágenes, llamado a la acción, hashtags y advertencias éticas (rostros de menores, promesas de cura, etc.).
+
+Nada se aplica hasta pulsar "Usar", y hay botón "Deshacer".
+
+**Configuración:** crea una clave en https://console.anthropic.com (API Keys; requiere cargar saldo en Billing) y pégala en `admin/admin-config.php` → `'anthropic_api_key'`. Vacía = asistente desactivado.
+
+Archivos: `admin/ai-assist.php` (servidor, modelo `claude-opus-5-5`), `admin/ai-assist.js` (interfaz), SDK oficial en `recursos/anthropic/` (instalado con Composer; al subir al hosting incluye la carpeta `vendor`). Límite: 40 usos por hora.

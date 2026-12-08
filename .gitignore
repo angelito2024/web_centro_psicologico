@@ -11,3 +11,5 @@ admin/admin-config.php
 # Dependencias de build
 node_modules/
 css/.purged/
+blog-data/ratelimit/
+blog-data/reclamos/

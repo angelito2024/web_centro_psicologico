@@ -7,4 +7,7 @@
 
 return [
     'password_hash' => '$2y$10$REEMPLAZA.CON.TU.PROPIO.HASH.GENERADO.ARRIBA',
+    // Asistente de IA del blog: clave de la API de Anthropic (console.anthropic.com -> API Keys).
+    // Déjala vacía para desactivar el asistente. Nunca la subas a git.
+    'anthropic_api_key' => '',
 ];

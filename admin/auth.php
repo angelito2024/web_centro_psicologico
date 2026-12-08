@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../inc/blog.php';
+require_once __DIR__ . '/../inc/rate-limit.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
@@ -36,29 +37,21 @@ function require_login(): void
     }
 }
 
+// El bloqueo se guarda por IP en el servidor: borrar la cookie no lo reinicia
 function login_locked_out(): bool
 {
-    $attempts = $_SESSION['login_attempts'] ?? 0;
-    $lastAttempt = $_SESSION['login_last_attempt'] ?? 0;
-    if ($attempts >= LOGIN_MAX_ATTEMPTS && (time() - $lastAttempt) < LOGIN_LOCKOUT_SECONDS) {
-        return true;
-    }
-    if ($attempts >= LOGIN_MAX_ATTEMPTS && (time() - $lastAttempt) >= LOGIN_LOCKOUT_SECONDS) {
-        $_SESSION['login_attempts'] = 0;
-    }
-    return false;
+    return rate_limit_exceeded('login', LOGIN_MAX_ATTEMPTS, LOGIN_LOCKOUT_SECONDS);
 }
 
 function register_failed_login(): void
 {
-    $_SESSION['login_attempts'] = ($_SESSION['login_attempts'] ?? 0) + 1;
-    $_SESSION['login_last_attempt'] = time();
+    rate_limit_hit('login', LOGIN_LOCKOUT_SECONDS);
 }
 
 function register_successful_login(): void
 {
     $_SESSION['admin_logged_in'] = true;
-    $_SESSION['login_attempts'] = 0;
+    rate_limit_reset('login');
     session_regenerate_id(true);
 }
 
