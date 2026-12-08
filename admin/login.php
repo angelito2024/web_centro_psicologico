@@ -34,13 +34,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ingresar | Blog CP Magusa</title>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css?v=20261201">
 </head>
 <body>
   <div class="admin-login-shell">
     <div class="admin-login-card">
       <h1 style="margin-bottom:6px;">Panel del Blog</h1>
-      <p class="help-text" style="margin-bottom:24px;">Centro Psicológico Magusa Arcoiris</p>
+      <p class="help-text" style="margin-bottom:24px;">Centro Psicológico Magusa Arcoiris de Esperanza</p>
       <?php if ($error !== ''): ?>
         <div class="alert alert-error"><?= h($error) ?></div>
       <?php endif; ?>

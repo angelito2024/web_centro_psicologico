@@ -31,6 +31,27 @@ if (!is_file($configFile)) {
 }
 $config = require $configFile;
 
+require __DIR__ . '/inc/rate-limit.php';
+
+// --- Anti-spam ---
+// 1) Campo trampa: las personas no lo ven; si viene lleno es un bot. Fingimos éxito para no darle pistas.
+if (trim($_POST['website'] ?? '') !== '') {
+    echo 'Correo enviado';
+    exit;
+}
+// 2) Tiempo mínimo de llenado: nadie completa el formulario en menos de 3 segundos
+$formTs = (int) ($_POST['form_ts'] ?? 0);
+if ($formTs > 0 && (time() - $formTs) < 3) {
+    echo 'Correo enviado';
+    exit;
+}
+// 3) Máximo 5 mensajes por hora desde la misma IP
+if (rate_limit_exceeded('contacto', 5, 3600)) {
+    http_response_code(429);
+    echo 'Has enviado varios mensajes seguidos. Intenta en un rato o escríbenos por WhatsApp al 946 484 908.';
+    exit;
+}
+
 function campo(string $key): string
 {
     return trim($_POST[$key] ?? '');
@@ -100,6 +121,7 @@ try {
     $mail->Body .= '<p>Mensaje: ' . $mensaje . '</p>';
     $mail->Body .= '<p>Aceptó la política de privacidad: Sí</p>';
     $mail->send();
+    rate_limit_hit('contacto', 3600);
     echo 'Correo enviado';
 } catch (Exception $e) {
     error_log('contacto.php mail error: ' . $mail->ErrorInfo);

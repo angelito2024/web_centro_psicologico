@@ -39,3 +39,14 @@ AddType font/woff2 .woff2
   Require all denied
 </FilesMatch>
 RedirectMatch 404 /(\.git|node_modules|scripts)(/|$)
+
+# Páginas antiguas de la plantilla: redirigidas a su equivalente real
+Redirect 301 /pricing.html /services.html
+Redirect 301 /counselor.html /about.html
+Redirect 301 /main.html /index.html
+
+# Páginas individuales de servicios: /servicios/terapia-de-pareja -> servicio.php?slug=terapia-de-pareja
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^servicios/([a-z0-9-]+)/?$ servicio.php?slug=$1 [L,QSA]
+</IfModule>

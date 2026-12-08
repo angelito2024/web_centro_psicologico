@@ -33,7 +33,7 @@ if ($flash['old']) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= $isEdit ? 'Editar publicación' : 'Nueva publicación' ?> | Blog CP Magusa</title>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css?v=20261201">
 </head>
 <body>
   <div class="admin-topbar">
@@ -91,9 +91,26 @@ if ($flash['old']) {
         </div>
       <?php endif; ?>
 
+      <section class="ai-panel" aria-labelledby="ai-title"
+        data-csrf="<?= h(csrf_token()) ?>"
+        data-imagenes-actuales="<?= h(json_encode(array_values($images), JSON_UNESCAPED_SLASHES)) ?>">
+        <div class="ai-panel__head">
+          <h2 id="ai-title">✨ Asistente de redacción con IA</h2>
+          <p class="help-text">Escribe tu texto y, si quieres, elige imágenes o pega el video. La IA te propone mejoras; <strong>nada cambia hasta que pulses "Usar"</strong>.</p>
+        </div>
+        <div class="ai-panel__actions">
+          <button type="button" class="btn btn-ai" data-modo="corregir">Corregir ortografía y redacción</button>
+          <button type="button" class="btn btn-ai btn-ai--alt" data-modo="impacto">Sugerir presentación de impacto</button>
+        </div>
+        <div class="ai-status" role="status" aria-live="polite"></div>
+        <div class="ai-result" hidden></div>
+        <p class="help-text ai-panel__note">Revisa siempre las sugerencias antes de publicar. Las imágenes se envían a la IA solo para generar ideas.</p>
+      </section>
+
       <button type="submit" class="btn btn-primary"><?= $isEdit ? 'Guardar cambios' : 'Publicar' ?></button>
       <a href="index.php" class="btn btn-secondary">Cancelar</a>
     </form>
   </div>
+  <script src="ai-assist.js?v=20261201" defer></script>
 </body>
 </html>
